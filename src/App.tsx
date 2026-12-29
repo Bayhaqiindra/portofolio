@@ -9,9 +9,11 @@ import PillNav from "./components/PillNav";
 import { ProjectModal } from "./components/ProjectModal";
 import { AboutSection } from "./sections/AboutSection";
 import { ContactSection } from "./sections/ContactSection";
+import { DetailPage } from "./sections/DetailPage";
 import { HeroSection } from "./sections/HeroSection";
 import { WorkSection } from "./sections/WorkSection";
 import { copy, profile, type Language, type ProjectItem } from "./data/portfolioData";
+import { DETAIL_PAGES, DETAIL_SLUG_BY_PROJECT } from "./data/detailPages";
 
 type NavSection = "home" | "about" | "work" | "contact";
 
@@ -24,6 +26,9 @@ export function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrolledNav, setScrolledNav] = useState(false);
 
+  const detailParam = new URLSearchParams(window.location.search).get("detail");
+  const activeDetail = detailParam ? (DETAIL_PAGES[detailParam] ?? null) : null;
+  const isDetailPage = activeDetail !== null;
   const lenisRef = useRef<Lenis | null>(null);
   const text = copy[language];
 
@@ -68,6 +73,35 @@ export function App() {
     const updateLenis = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
+
+    // The experience detail page is a standalone view without the home sections.
+    if (isDetailPage) {
+      return () => {
+        gsap.ticker.remove(updateLenis);
+        lenis.destroy();
+        lenisRef.current = null;
+      };
+    }
+
+    // Returning from the detail page lands directly on the requested home section.
+    const requestedSection = new URLSearchParams(window.location.search).get("section");
+    if (requestedSection && (SECTION_IDS as string[]).includes(requestedSection)) {
+      const alignToSection = () => {
+        const target = document.getElementById(requestedSection);
+        if (!target) return;
+        // Lenis already subtracts each section's CSS scroll-margin; keep a 76px offset from the navbar.
+        const scrollMargin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        lenis.scrollTo(target, { offset: scrollMargin - 76, immediate: true });
+        setActiveSection(requestedSection as NavSection);
+      };
+      // Wait for webfonts and images so sections above the target have their final height.
+      const scheduleAlign = () => {
+        document.fonts.ready.then(() => requestAnimationFrame(alignToSection));
+      };
+      if (document.readyState === "complete") scheduleAlign();
+      else window.addEventListener("load", scheduleAlign, { once: true });
+      window.history.replaceState(null, "", window.location.pathname);
+    }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -183,7 +217,21 @@ export function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [isDetailPage]);
+
+  const handleOpenProject = (project: ProjectItem) => {
+    const detailSlug = DETAIL_SLUG_BY_PROJECT[project.id];
+    if (detailSlug) {
+      window.location.href = `${window.location.pathname}?detail=${detailSlug}`;
+      return;
+    }
+    setSelectedProject(project);
+  };
+
+  const handleDetailBack = () => {
+    const tab = activeDetail?.parentTab ?? "projects";
+    window.location.href = `${window.location.pathname}?section=work&tab=${tab}`;
+  };
 
   const scrollToSection = (sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -208,14 +256,25 @@ export function App() {
   ];
 
   return (
-    <div className="site-shell" onMouseMove={handlePointerMove}>
-      <motion.div className="scroll-progress-bar" style={{ scaleX: smoothProgress }} aria-hidden="true" />
+    <div className={`site-shell${isDetailPage ? " site-shell--detail" : ""}`} onMouseMove={handlePointerMove}>
+      {!isDetailPage && (
+        <motion.div className="scroll-progress-bar" style={{ scaleX: smoothProgress }} aria-hidden="true" />
+      )}
 
       <AnimatedBackground />
       <div className="cursor-glow" />
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
 
+      {activeDetail ? (
+        <DetailPage
+          detail={activeDetail}
+          language={language}
+          onToggleLanguage={() => setLanguage(language === "id" ? "en" : "id")}
+          onBack={handleDetailBack}
+        />
+      ) : (
+        <>
       <header className={`navbar ${scrolledNav ? "is-scrolled" : ""}`}>
         <a
           className="brand"
@@ -277,7 +336,7 @@ export function App() {
           onViewWork={() => scrollToSection("work")}
         />
 
-        <WorkSection language={language} onOpenProject={setSelectedProject} />
+        <WorkSection language={language} onOpenProject={handleOpenProject} />
 
         <ContactSection language={language} />
       </main>
@@ -322,6 +381,8 @@ export function App() {
           </motion.button>
         )}
       </AnimatePresence>
+        </>
+      )}
     </div>
   );
 }

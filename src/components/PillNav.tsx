@@ -16,6 +16,7 @@ export interface PillNavItem {
   label: string;
   href?: string;
   icon?: ReactNode;
+  count?: number;
   ariaLabel?: string;
 }
 
@@ -763,6 +764,7 @@ const PillNav = ({
     <>
       {item.icon}
       {item.label}
+      {item.count !== undefined && <span className="rb-pn-count">{item.count}</span>}
     </>
   );
 

@@ -5,6 +5,8 @@ export interface ProjectItem {
   id: string;
   number: string;
   title: string;
+  kind?: "project" | "experience";
+  coverImage?: string;
   category: { id: string; en: string };
   period: string;
   role: { id: string; en: string };
@@ -69,6 +71,13 @@ export const copy = {
     footer: "Portofolio Full-Stack Developer",
     closeCaseLabel: "Tutup studi kasus",
     closeCertLabel: "Tutup sertifikat",
+    caseStudyLabel: "Studi Kasus",
+    problemHeadline: "Tantangan yang perlu dijawab",
+    solutionHeadline: "Solusi yang saya bangun",
+    highlightsHeadline: "Detail teknis di baliknya",
+    experienceContributionHeadline: "Peran & kontribusi",
+    experienceStackHeadline: "Teknologi yang saya gunakan",
+    carouselHint: "Geser kartu atau gunakan tombol panah untuk menjelajah",
     backToTopLabel: "Kembali ke atas",
     changeLanguageLabel: "Ganti bahasa",
     homeLabel: "Bayhaqi — beranda",
@@ -115,6 +124,13 @@ export const copy = {
     footer: "Full-Stack Developer Portfolio",
     closeCaseLabel: "Close case study",
     closeCertLabel: "Close certificate",
+    caseStudyLabel: "Case Study",
+    problemHeadline: "The challenge to solve",
+    solutionHeadline: "The solution I built",
+    highlightsHeadline: "The technical details",
+    experienceContributionHeadline: "Role & contribution",
+    experienceStackHeadline: "Technologies I worked with",
+    carouselHint: "Drag the cards or use the arrow keys to explore",
     backToTopLabel: "Back to top",
     changeLanguageLabel: "Change language",
     homeLabel: "Bayhaqi — home",
@@ -149,6 +165,7 @@ export const projects: ProjectItem[] = [
     id: "e-learning-lms",
     number: "01",
     title: "E-Learning LMS",
+    coverImage: "/portfolio/elearning-crest.png",
     category: { id: "Sistem Manajemen Pembelajaran", en: "Learning Management System" },
     period: "Aug 2025 — Dec 2025",
     role: {
@@ -186,6 +203,7 @@ export const projects: ProjectItem[] = [
     id: "sipelanduk",
     number: "02",
     title: "SIPelanduk",
+    coverImage: "/portfolio/disdukcapil-bengkalis.png",
     category: { id: "Sistem Informasi Pelayanan", en: "Public Service Information System" },
     period: "Prototype — Contoh",
     role: {

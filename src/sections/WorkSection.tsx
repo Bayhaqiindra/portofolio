@@ -102,6 +102,7 @@ interface PortfolioCardProps {
   detailLabel: string;
   onOpen: () => void;
   coverImage?: string;
+  projectStyle?: boolean;
   pin?: boolean;
 }
 
@@ -115,11 +116,12 @@ function PortfolioCard({
   detailLabel,
   onOpen,
   coverImage,
+  projectStyle = false,
   pin = false,
 }: PortfolioCardProps) {
   return (
     <article
-      className={`portfolio-card accent-${index + 1}${coverImage ? " portfolio-card--cover" : ""}`}
+      className={`portfolio-card accent-${index + 1}${coverImage ? " portfolio-card--cover" : ""}${projectStyle ? " portfolio-card--project" : ""}`}
       style={{ "--i": index } as CSSProperties}
       onMouseMove={trackSpotlight}
     >
@@ -157,7 +159,11 @@ function PortfolioCard({
 }
 
 export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
-  const [activeTab, setActiveTab] = useState<TabKey>("projects");
+  const [activeTab, setActiveTab] = useState<TabKey>(() => {
+    if (typeof window === "undefined") return "projects";
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    return tab === "experience" || tab === "certification" || tab === "projects" ? tab : "projects";
+  });
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateMeta | null>(null);
   const [compactFolder, setCompactFolder] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches
@@ -197,16 +203,19 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
         label: language === "id" ? "Pengalaman" : "Experience",
         href: "#experience",
         icon: <BriefcaseBusiness aria-hidden="true" />,
+        count: experiences.length,
       },
       {
         label: language === "id" ? "Proyek" : "Projects",
         href: "#projects",
         icon: <FolderKanban aria-hidden="true" />,
+        count: projects.length,
       },
       {
         label: language === "id" ? "Sertifikat" : "Certificates",
         href: "#certification",
         icon: <Award aria-hidden="true" />,
+        count: CERTIFICATES.length,
       },
     ],
     [language]
@@ -258,8 +267,8 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
               indicator="pill"
               layout="joined"
               theme="dark"
-              highlightColor="#ffffff"
-              highlightTextColor="#070709"
+              highlightColor="#0b659f"
+              highlightTextColor="#ffffff"
               collapse="never"
             />
           </div>
@@ -280,6 +289,8 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
                   period={project.period}
                   footerLabel={project.role[language]}
                   detailLabel={detailLabel}
+                  projectStyle
+                  coverImage={project.coverImage}
                   onOpen={() => onOpenProject(project)}
                 />
               );
@@ -307,11 +318,20 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
                       : undefined
                 }
                 pin
-                onOpen={() =>
+                onOpen={() => {
+                  const coverImage =
+                    exp.company === "PT Medlab Nusantara"
+                      ? "/portfolio/medlab-nusantara.png"
+                      : exp.company === "BPKP"
+                        ? "/portfolio/bpkp-blue-wave.png"
+                        : undefined;
+
                   onOpenProject({
                     id: `exp-${idx}`,
                     number: `0${idx + 1}`,
                     title: exp.company,
+                    kind: "experience",
+                    coverImage,
                     category: { id: "Pengalaman Kerja", en: "Work Experience" },
                     period: exp.period,
                     role: exp.role,
@@ -324,8 +344,8 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
                     },
                     tags: exp.stack,
                     className: exp.markClass,
-                  })
-                }
+                  });
+                }}
               />
             ))}
           </div>
