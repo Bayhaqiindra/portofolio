@@ -1,65 +1,14 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-} from "lucide-react";
-import {
-  SiCss,
-  SiDart,
-  SiExpress,
-  SiFigma,
-  SiFlutter,
-  SiGit,
-  SiGithub,
-  SiHtml5,
-  SiJavascript,
-  SiLaravel,
-  SiMysql,
-  SiOpenjdk,
-  SiPhp,
-  SiPostman,
-  SiReact,
-  SiSpringboot,
-  SiTailwindcss,
-} from "react-icons/si";
-import type { IconType } from "react-icons";
+import { SiGithub, SiInstagram, SiTiktok } from "react-icons/si";
 import { AboutPortraitReveal } from "../components/AboutPortraitReveal";
-import OrbitImages, { type OrbitImage } from "../components/OrbitImages";
 import { SectionLabel } from "../components/SectionLabel";
 import SourceStack, { type Citation } from "../components/SourceStack";
+import { TechStackOrbit } from "../components/TechStackOrbit";
 import { copy, profile, type Language } from "../data/portfolioData";
 
 interface AboutSectionProps {
   language: Language;
   onContact: () => void;
-  onViewWork: () => void;
 }
-
-const makeIconUri = (Icon: IconType, color: string): string => {
-  const markup = renderToStaticMarkup(createElement(Icon, { color, size: 80 }));
-  return `data:image/svg+xml;utf8,${encodeURIComponent(markup)}`;
-};
-
-const SKILL_ORBIT_IMAGES: OrbitImage[] = [
-  { src: makeIconUri(SiReact, "#61DAFB"), alt: "React.js" },
-  { src: makeIconUri(SiJavascript, "#F7DF1E"), alt: "JavaScript" },
-  { src: makeIconUri(SiTailwindcss, "#06B6D4"), alt: "Tailwind CSS" },
-  { src: makeIconUri(SiHtml5, "#E34F26"), alt: "HTML5" },
-  { src: makeIconUri(SiCss, "#1572B6"), alt: "CSS3" },
-  { src: makeIconUri(SiFlutter, "#02569B"), alt: "Flutter" },
-  { src: makeIconUri(SiDart, "#0175C2"), alt: "Dart" },
-  { src: makeIconUri(SiLaravel, "#FF2D20"), alt: "Laravel" },
-  { src: makeIconUri(SiPhp, "#777BB4"), alt: "PHP" },
-  { src: makeIconUri(SiExpress, "#ffffff"), alt: "Express.js" },
-  { src: makeIconUri(SiSpringboot, "#6DB33F"), alt: "Spring Boot" },
-  { src: makeIconUri(SiOpenjdk, "#f89820"), alt: "Java" },
-  { src: makeIconUri(SiMysql, "#4479A1"), alt: "MySQL" },
-  { src: makeIconUri(SiGit, "#F05032"), alt: "Git" },
-  { src: makeIconUri(SiGithub, "#ffffff"), alt: "GitHub" },
-  { src: makeIconUri(SiPostman, "#FF6C37"), alt: "Postman" },
-  { src: makeIconUri(SiFigma, "#F24E1E"), alt: "Figma" },
-];
 
 const EDUCATION_SOURCES: Record<Language, Citation[]> = {
   id: [
@@ -91,7 +40,7 @@ const EDUCATION_SOURCES: Record<Language, Citation[]> = {
       href: "https://www.google.com/search?q=MTsN+1+Bengkalis",
       excerpt:
         "Menempuh pendidikan menengah pertama di MTsN 1 Bengkalis, Kabupaten Bengkalis, Riau.",
-      color: "#f59e0b",
+      color: "#f472b6",
       icon: "MTS",
     },
   ],
@@ -122,13 +71,13 @@ const EDUCATION_SOURCES: Record<Language, Citation[]> = {
       title: "Junior High School",
       href: "https://www.google.com/search?q=MTsN+1+Bengkalis",
       excerpt: "Studied at MTsN 1 Bengkalis, Bengkalis Regency, Riau.",
-      color: "#f59e0b",
+      color: "#f472b6",
       icon: "MTS",
     },
   ],
 };
 
-export function AboutSection({ language, onContact, onViewWork }: AboutSectionProps) {
+export function AboutSection({ language, onContact }: AboutSectionProps) {
   const text = copy[language];
   return (
     <section className="about section-container" id="about">
@@ -168,53 +117,29 @@ export function AboutSection({ language, onContact, onViewWork }: AboutSectionPr
         </div>
 
         <div className="about-col-center about-reveal">
-          <AboutPortraitReveal src="/ori.png" revealSrc="/deadpool.png" alt={profile.name} />
+          <AboutPortraitReveal src="/original.png" revealSrc="/deadpool.png" alt={profile.name} />
         </div>
 
         <div className="about-col-right about-reveal">
           <p className="large-copy">{text.aboutLead}</p>
           <p className="body-copy">{text.aboutBody}</p>
-          <div className="about-right-actions">
-            <motion.button
-              type="button"
-              className="button button-secondary"
-              onClick={onViewWork}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <span>&lt;/&gt;</span>
-              {text.viewWork}
-              <ArrowUpRight size={14} />
-            </motion.button>
+          <div className="about-right-actions about-social-links">
+            <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+              <SiInstagram />
+            </a>
+            <a href={profile.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok">
+              <SiTiktok />
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <SiGithub />
+            </a>
           </div>
         </div>
       </div>
 
       <div className="about-details-grid">
         <div className="about-details-right about-reveal">
-          <div className="toolkit-orbit-clean">
-            <OrbitImages
-              images={SKILL_ORBIT_IMAGES}
-              shape="ellipse"
-              radiusX={420}
-              radiusY={105}
-              rotation={-6}
-              duration={32}
-              itemSize={56}
-              depth={0.65}
-              itemRadius={0}
-              shadow={0}
-              showPath
-              pathColor="rgba(255, 255, 255, 0.22)"
-              pathWidth={1.5}
-              centerContent={
-                <div className="orbit-tools-center">
-                  <strong className="orbit-tools-glow">{text.skillsTitle}</strong>
-                  <span>{text.skillsCount}</span>
-                </div>
-              }
-            />
-          </div>
+          <TechStackOrbit countLabel={text.skillsCount} />
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -243,11 +243,6 @@ export function App() {
     }
   };
 
-  const handlePointerMove = (event: MouseEvent<HTMLDivElement>) => {
-    document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
-    document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
-  };
-
   const navItems = [
     { label: text.nav.home, href: "#home" },
     { label: text.nav.about, href: "#about" },
@@ -256,13 +251,12 @@ export function App() {
   ];
 
   return (
-    <div className={`site-shell${isDetailPage ? " site-shell--detail" : ""}`} onMouseMove={handlePointerMove}>
+    <div className={`site-shell${isDetailPage ? " site-shell--detail" : ""}`}>
       {!isDetailPage && (
         <motion.div className="scroll-progress-bar" style={{ scaleX: smoothProgress }} aria-hidden="true" />
       )}
 
       <AnimatedBackground />
-      <div className="cursor-glow" />
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
 
@@ -304,7 +298,7 @@ export function App() {
             surface="glass"
             collapseReserve={260}
             highlightColor="#a98bff"
-            highlightTextColor="#070709"
+            highlightTextColor="#ffffff"
             accessory={
               <button
                 className="language-toggle"
@@ -333,7 +327,6 @@ export function App() {
         <AboutSection
           language={language}
           onContact={() => scrollToSection("contact")}
-          onViewWork={() => scrollToSection("work")}
         />
 
         <WorkSection language={language} onOpenProject={handleOpenProject} />
@@ -343,19 +336,6 @@ export function App() {
 
       <footer className="footer section-container">
         <span>© 2026 {profile.name}</span>
-        <span>{text.footer}</span>
-        <div className="social-links">
-          <a href="/resume.pdf" download="CV-Bayhaqi-Indra-Maulana.pdf">
-            CV
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href={`mailto:${profile.email}`}>Email</a>
-        </div>
       </footer>
 
       <ProjectModal

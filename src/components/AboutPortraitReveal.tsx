@@ -17,7 +17,7 @@ export function AboutPortraitReveal({ src, revealSrc, alt }: AboutPortraitReveal
     if (!rect.width || !rect.height) return;
     el.style.setProperty("--reveal-x", `${event.clientX - rect.left}px`);
     el.style.setProperty("--reveal-y", `${event.clientY - rect.top}px`);
-    el.style.setProperty("--reveal-radius", `${(rect.width * 0.4).toFixed(1)}px`);
+    el.style.setProperty("--reveal-radius", `${(rect.width * 0.25).toFixed(1)}px`);
   };
 
   return (

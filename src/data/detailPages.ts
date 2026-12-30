@@ -42,6 +42,7 @@ export interface DetailCopy {
   slides: DetailSlideCopy[];
   ctaTitle: string;
   ctaLink: string;
+  sourceUrl: string;
 }
 
 export interface DetailPageConfig {
@@ -135,8 +136,9 @@ export const DETAIL_PAGES: Record<string, DetailPageConfig> = {
             description: "Halaman autentikasi bagi pelanggan sebelum mengakses fitur pemesanan.",
           },
         ],
-        ctaTitle: "Tertarik membangun katalog digital serupa?",
-        ctaLink: "Mari berdiskusi",
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/ranggaazhar/MedLabNus-app.git",
       },
       en: {
         back: "Back",
@@ -172,8 +174,9 @@ export const DETAIL_PAGES: Record<string, DetailPageConfig> = {
             description: "The authentication page customers use before accessing ordering features.",
           },
         ],
-        ctaTitle: "Interested in building a similar digital catalog?",
-        ctaLink: "Let's talk",
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/ranggaazhar/MedLabNus-app.git",
       },
     },
   },
@@ -242,8 +245,9 @@ export const DETAIL_PAGES: Record<string, DetailPageConfig> = {
             description: "Suasana diskusi dan bimbingan bersama tim di kantor Perwakilan BPKP DIY.",
           },
         ],
-        ctaTitle: "Butuh aplikasi buku tamu digital untuk instansi Anda?",
-        ctaLink: "Mari berdiskusi",
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/Alan21103/manajemen-tamu.git",
       },
       en: {
         back: "Back",
@@ -285,8 +289,9 @@ export const DETAIL_PAGES: Record<string, DetailPageConfig> = {
               "A discussion and mentoring session with the team at the Perwakilan BPKP DIY office.",
           },
         ],
-        ctaTitle: "Need a digital guest book for your organisation?",
-        ctaLink: "Let's talk",
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/Alan21103/manajemen-tamu.git",
       },
     },
   },
@@ -359,8 +364,9 @@ export const DETAIL_PAGES: Record<string, DetailPageConfig> = {
               "Siswa melihat materi terbaru, kuis yang perlu dikerjakan, dan aktivitas belajar harian.",
           },
         ],
-        ctaTitle: "Butuh platform e-learning untuk sekolah atau lembaga Anda?",
-        ctaLink: "Mari berdiskusi",
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/LMSSMPN2MerapiBarat/E-Learning-react.git",
       },
       en: {
         back: "Back",
@@ -403,8 +409,206 @@ export const DETAIL_PAGES: Record<string, DetailPageConfig> = {
               "Students view the latest materials, quizzes to complete, and daily learning activity.",
           },
         ],
-        ctaTitle: "Need an e-learning platform for your school or institution?",
-        ctaLink: "Let's talk",
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/LMSSMPN2MerapiBarat/E-Learning-react.git",
+      },
+    },
+  },
+
+  sipelanduk: {
+    slug: "sipelanduk",
+    theme: "sipelanduk",
+    parentTab: "projects",
+    accentRgb: "62, 224, 176",
+    tileGradient: "linear-gradient(180deg, #102a33 0%, #07141a 100%)",
+    images: [
+      "/portfolio/sipelanduk-1.png",
+      "/portfolio/sipelanduk-2.png",
+      "/portfolio/sipelanduk-3.png",
+      "/portfolio/sipelanduk-4.png",
+      "/portfolio/sipelanduk-5.png",
+      "/portfolio/sipelanduk-6.png",
+      "/portfolio/sipelanduk-7.png",
+      "/portfolio/sipelanduk-8.png",
+      "/portfolio/sipelanduk-9.png",
+      "/portfolio/sipelanduk-10.png",
+      "/portfolio/sipelanduk-11.png",
+      "/portfolio/sipelanduk-12.png",
+    ],
+    technologies: [
+      { ...TECH.react, name: "React.js" },
+      TECH.laravel,
+      TECH.php,
+      TECH.figma,
+      TECH.mysql,
+      TECH.laragon,
+      TECH.javascript,
+      TECH.tailwind,
+      TECH.hostinger,
+    ],
+    copy: {
+      id: {
+        back: "Kembali",
+        crumbWork: "Proyek",
+        crumbLabel: "Navigasi detail",
+        switchLanguage: "Ganti bahasa",
+        title: "SIPELANDUK — Pelayanan Kependudukan Digital",
+        company: "UPT Disdukcapil Kecamatan Bengkalis",
+        role: "Full-Stack Developer",
+        period: "2026",
+        lead:
+          "SIPELANDUK adalah sistem pelayanan kependudukan digital yang menjembatani petugas registrasi desa dengan UPT Disdukcapil Kecamatan Bengkalis. Petugas desa mengajukan layanan kependudukan secara daring, lalu admin Disdukcapil memverifikasi berkas dan menerbitkan dokumen yang dibutuhkan warga.",
+        body:
+          "Warga cukup memilih jenis layanan—penerbitan Kartu Keluarga maupun aneka akta pencatatan sipil—lalu petugas desa mengisi formulir dan mengunggah foto dokumen sesuai panduan. Di sisi admin, berkas yang masuk diseleksi dan diperiksa berdasarkan jenis layanan sebelum dinyatakan lengkap; setelah diverifikasi, sistem menerbitkan KK atau akta yang diajukan. Saya mengerjakannya sebagai Full-Stack Developer, mulai dari merancang antarmuka di Figma, membangun frontend React.js dengan Tailwind CSS, hingga mengembangkan backend Laravel dan basis data MySQL di Laragon yang di-deploy ke Hostinger.",
+        techLabel: "Teknologi yang Digunakan",
+        slidesLabel: "Tangkapan layar SIPELANDUK — Pelayanan Kependudukan Digital",
+        slides: [
+          {
+            title: "Beranda SIPELANDUK",
+            description:
+              "Halaman pembuka dengan tajuk Pelayanan Kependudukan Digital dari Desa ke UPT Disdukcapil beserta ringkasan 11 jenis layanan.",
+          },
+          {
+            title: "Jenis Layanan",
+            description:
+              "Daftar layanan yang bisa diajukan, dikelompokkan menjadi Kartu Keluarga (3 layanan) dan Pencatatan Sipil (8 layanan).",
+          },
+          {
+            title: "Panduan Foto Dokumen",
+            description:
+              "Contoh benar dan salah saat memfoto dokumen fisik agar berkas mudah diverifikasi petugas.",
+          },
+          {
+            title: "Tips & Kriteria Foto",
+            description:
+              "Panduan tentang verifikasi, kerapihan, dan sudut pandang, serta kriteria foto dokumen yang diterima dan ditolak.",
+          },
+          {
+            title: "Alur Pengajuan",
+            description:
+              "Proses lima langkah dari memilih layanan dan mengunggah berkas hingga verifikasi admin dan dokumen terbit.",
+          },
+          {
+            title: "Dasbor Admin",
+            description:
+              "Ringkasan total pengajuan, perlu verifikasi, sedang diproses, dan selesai untuk admin UPT Disdukcapil.",
+          },
+          {
+            title: "Verifikasi Berkas",
+            description:
+              "Daftar pengajuan yang menunggu peninjauan, lengkap dengan pencarian nomor pengajuan atau desa.",
+          },
+          {
+            title: "Semua Pengajuan",
+            description:
+              "Riwayat pengajuan dari semua desa dengan filter status Semua, Diproses, Dikembalikan, dan Selesai.",
+          },
+          {
+            title: "Kelola Akun Petugas Desa",
+            description:
+              "Admin mengelola akun dan profil petugas registrasi desa beserta status kelengkapan profilnya.",
+          },
+          {
+            title: "Dasbor Petugas Desa",
+            description:
+              "Sapaan untuk petugas desa, pintasan ajukan layanan, serta ringkasan status pengajuan terbaru.",
+          },
+          {
+            title: "Pilih Jenis Layanan",
+            description:
+              "Petugas desa memilih layanan pencatatan sipil, mulai dari akta kelahiran, perkawinan, hingga perubahan nama.",
+          },
+          {
+            title: "Pengajuan Saya",
+            description:
+              "Daftar seluruh pengajuan yang dibuat petugas desa dengan filter status dan tombol ajukan baru.",
+          },
+        ],
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/Bayhaqiindra/disduk-project.git",
+      },
+      en: {
+        back: "Back",
+        crumbWork: "Projects",
+        crumbLabel: "Detail navigation",
+        switchLanguage: "Change language",
+        title: "SIPELANDUK — Digital Population Services",
+        company: "UPT Disdukcapil Kecamatan Bengkalis",
+        role: "Full-Stack Developer",
+        period: "2026",
+        lead:
+          "SIPELANDUK is a digital population administration system that connects village registration officers with UPT Disdukcapil Kecamatan Bengkalis. Village officers submit population service requests online, then Disdukcapil admins verify the documents and issue the records residents need.",
+        body:
+          "Residents simply choose a service—a new Family Card or any civil registration certificate—then village officers fill in the form and upload document photos following the built-in guide. On the admin side, incoming files are selected and reviewed by service type before being marked complete; once verified, the system issues the requested Family Card or certificate. As a Full-Stack Developer, I designed the interface in Figma, built the React.js frontend with Tailwind CSS, and developed the Laravel backend with a MySQL database in Laragon, deployed to Hostinger.",
+        techLabel: "Technologies Used",
+        slidesLabel: "Screenshots of SIPELANDUK — Digital Population Services",
+        slides: [
+          {
+            title: "SIPELANDUK Landing Page",
+            description:
+              "The opening page headlines digital population services from village to UPT Disdukcapil, with a summary of 11 service types.",
+          },
+          {
+            title: "Service Types",
+            description:
+              "The services residents can request, grouped into Family Card (3 services) and Civil Registration (8 services).",
+          },
+          {
+            title: "Document Photo Guide",
+            description:
+              "Correct and incorrect examples of photographing physical documents so files are easy for officers to verify.",
+          },
+          {
+            title: "Photo Tips & Criteria",
+            description:
+              "Practical guidance on verification, tidiness, and camera angle, plus the criteria for accepted and rejected photos.",
+          },
+          {
+            title: "Submission Workflow",
+            description:
+              "A five-step process from choosing a service and uploading files to admin verification and document issuance.",
+          },
+          {
+            title: "Admin Dashboard",
+            description:
+              "An overview of total submissions, pending verification, in progress, and completed for UPT Disdukcapil admins.",
+          },
+          {
+            title: "Document Verification",
+            description:
+              "The queue of submissions awaiting review, searchable by submission number or village.",
+          },
+          {
+            title: "All Submissions",
+            description:
+              "A history of submissions from every village, filterable by All, In Progress, Returned, and Completed.",
+          },
+          {
+            title: "Village Officer Accounts",
+            description:
+              "Admins manage village registration officer accounts and profiles along with their profile completion status.",
+          },
+          {
+            title: "Village Officer Dashboard",
+            description:
+              "A personal greeting, shortcuts to submit a service, and a summary of the latest submission statuses.",
+          },
+          {
+            title: "Choose Service Type",
+            description:
+              "Village officers pick a civil registration service, from birth certificates to name changes.",
+          },
+          {
+            title: "My Submissions",
+            description:
+              "Every submission created by the village officer, with status filters and a new submission button.",
+          },
+        ],
+        ctaTitle: "Source",
+        ctaLink: "Lihat di GitHub",
+        sourceUrl: "https://github.com/Bayhaqiindra/disduk-project.git",
       },
     },
   },
@@ -415,4 +619,5 @@ export const DETAIL_SLUG_BY_PROJECT: Record<string, string> = {
   "exp-0": "medlab-e-catalog",
   "exp-1": "bpkp-buku-tamu",
   "e-learning-lms": "elearning-lms",
+  sipelanduk: "sipelanduk",
 };

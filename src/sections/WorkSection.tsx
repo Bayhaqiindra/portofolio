@@ -28,7 +28,7 @@ type TabKey = "experience" | "projects" | "certification";
 
 const PROJECT_COMPANIES: Record<string, string> = {
   "e-learning-lms": "Universitas Muhammadiyah Yogyakarta",
-  sipelanduk: "SIPelanduk — Demo",
+  sipelanduk: "UPT Disdukcapil Bengkalis",
 };
 
 interface CertificateMeta {

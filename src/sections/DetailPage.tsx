@@ -7,8 +7,8 @@ import {
   CalendarRange,
   ChevronRight,
   CodeXml,
-  UserRound,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import Carousel, { type CarouselEntry } from "../components/Carousel";
 import type { DetailPageConfig } from "../data/detailPages";
 import type { Language } from "../data/portfolioData";
@@ -215,8 +215,8 @@ export function DetailPage({
 
           <div className="detail-page-cta">
             <p>{text.ctaTitle}</p>
-            <a href="./?section=contact">
-              <UserRound size={14} strokeWidth={2.2} aria-hidden="true" />
+            <a href={detail.copy[language].sourceUrl} target="_blank" rel="noreferrer">
+              <SiGithub size={14} aria-hidden="true" />
               {text.ctaLink}
               <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
             </a>

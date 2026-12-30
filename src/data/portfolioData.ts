@@ -27,8 +27,11 @@ export const profile = {
   name: "Bayhaqi Indra Maulana",
   role: "Full-Stack Developer",
   email: "bayhaqi30072004@gmail.com",
+  location: "Kab. Bengkalis, Prov. Riau",
   linkedin: "https://www.linkedin.com/in/bayhaqi-indra-74bab9291",
   github: "https://github.com/Bayhaqiindra",
+  instagram: "https://www.instagram.com/byhaaqi/",
+  tiktok: "https://www.tiktok.com/@sagaa4a?_r=1&_t=ZS-9Cf5iH4DEVL",
 };
 
 export const copy = {
@@ -44,7 +47,7 @@ export const copy = {
     heroDescription:
       "Full-Stack Developer dengan peminatan pada pengembangan aplikasi web dan mobile. Saya terbiasa membangun aplikasi menggunakan Laravel, React.js, Flutter, dan MySQL, dengan perhatian pada struktur kode, basis data relasional, dan kemudahan penggunaan.",
     viewWork: "Lihat Portofolio",
-    aboutLabel: "01 — Tentang Saya",
+    aboutLabel: "Tentang Saya",
     aboutTitle: "Tentang",
     aboutTitleAccent: "Saya",
     aboutHi: "I am",
@@ -205,33 +208,33 @@ export const projects: ProjectItem[] = [
     title: "SIPelanduk",
     coverImage: "/portfolio/disdukcapil-bengkalis.png",
     category: { id: "Sistem Informasi Pelayanan", en: "Public Service Information System" },
-    period: "Prototype — Contoh",
+    period: "2026",
     role: {
-      id: "Full-Stack Developer (Contoh)",
-      en: "Full-Stack Developer (Demo)",
+      id: "Full-Stack Developer",
+      en: "Full-Stack Developer",
     },
     description: {
-      id: "Contoh konsep portal layanan terpadu untuk mengajukan permohonan, memantau status layanan, dan menemukan informasi dalam satu tempat.",
-      en: "A sample integrated service portal concept for submitting requests, tracking service status, and finding information in one place.",
+      id: "Sistem pelayanan kependudukan digital yang menjembatani petugas registrasi desa dengan UPT Disdukcapil Kecamatan Bengkalis, mulai dari pengajuan berkas hingga penerbitan dokumen.",
+      en: "A digital population administration system connecting village registration officers with UPT Disdukcapil Kecamatan Bengkalis, from document submission to issuance.",
     },
     problem: {
-      id: "Contoh masalah: informasi layanan dan proses pengajuan tersebar, sehingga pengguna kesulitan mengetahui persyaratan dan perkembangan permohonannya.",
-      en: "Sample problem: service information and request processes are scattered, making it difficult for users to find requirements and track progress.",
+      id: "Pengajuan dokumen kependudukan dari desa ke UPT Disdukcapil masih manual, sehingga berkas mudah tercecer, verifikasi lambat, dan warga sulit memantau status permohonannya.",
+      en: "Population document submissions from villages to UPT Disdukcapil were still manual, so files were easily misplaced, verification was slow, and residents could not track their requests.",
     },
     solution: {
-      id: "Contoh solusi: merancang portal responsif dengan katalog layanan, formulir pengajuan, dan halaman pelacakan status sederhana.",
-      en: "Sample solution: design a responsive portal with a service catalog, request forms, and a simple status-tracking page.",
+      id: "Portal web dengan peran petugas desa dan admin Disdukcapil: petugas desa mengajukan layanan dengan panduan foto dokumen, admin memverifikasi berkas, lalu dokumen yang terbit dapat diunduh kembali.",
+      en: "A web portal with village officer and Disdukcapil admin roles: village officers submit requests guided by document photo tips, admins verify the files, and issued documents can be downloaded again.",
     },
     highlights: {
       id: [
-        "Katalog kategori layanan dan persyaratan",
-        "Formulir pengajuan dengan validasi dasar",
-        "Ringkasan dan status permohonan pengguna",
+        "Alur pengajuan lima tahap dengan panduan foto dokumen",
+        "Verifikasi berkas dan penerbitan KK serta aneka akta oleh admin Disdukcapil",
+        "Dasbor terpisah untuk petugas desa dan admin UPT Disdukcapil",
       ],
       en: [
-        "Service category catalog and requirements",
-        "Request forms with basic validation",
-        "User request summary and status tracking",
+        "Five-step submission flow with document photo guidance",
+        "Document verification and issuance of family cards and certificates by Disdukcapil admins",
+        "Separate dashboards for village officers and UPT Disdukcapil admins",
       ],
     },
     tags: ["React.js", "Laravel", "MySQL"],
