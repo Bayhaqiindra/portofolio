@@ -6908,8 +6908,8 @@ a.contact-detail-card:hover .contact-detail-arrow {
    Shared layout with per-entry accent themes.
    ========================================================= */
 .detail-page {
-  --detail-accent: #ff6268;
-  --detail-accent-rgb: 255 98 104;
+  --detail-accent: #a98bff;
+  --detail-accent-rgb: 169 139 255;
   --detail-glow-rgb: 124 92 255;
   --detail-on-accent: #190607;
   --detail-cta-from: #ff7076;
@@ -6924,8 +6924,8 @@ a.contact-detail-card:hover .contact-detail-arrow {
 }
 
 .detail-page--bpkp {
-  --detail-accent: #4c7dff;
-  --detail-accent-rgb: 76 125 255;
+  --detail-accent: #7c5cff;
+  --detail-accent-rgb: 124 92 255;
   --detail-glow-rgb: 47 98 240;
   --detail-on-accent: #ffffff;
   --detail-cta-from: #4a7dff;
@@ -6934,8 +6934,8 @@ a.contact-detail-card:hover .contact-detail-arrow {
 }
 
 .detail-page--elearning {
-  --detail-accent: #9b8bff;
-  --detail-accent-rgb: 155 139 255;
+  --detail-accent: #a98bff;
+  --detail-accent-rgb: 169 139 255;
   --detail-glow-rgb: 92 190 255;
   --detail-on-accent: #140c33;
   --detail-cta-from: #b0a3ff;
@@ -6944,8 +6944,8 @@ a.contact-detail-card:hover .contact-detail-arrow {
 }
 
 .detail-page--sipelanduk {
-  --detail-accent: #3ee0b0;
-  --detail-accent-rgb: 62 224 176;
+  --detail-accent: #38bdf8;
+  --detail-accent-rgb: 56 189 248;
   --detail-glow-rgb: 31 130 198;
   --detail-on-accent: #04231b;
   --detail-cta-from: #55e8bd;

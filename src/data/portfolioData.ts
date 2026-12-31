@@ -42,7 +42,7 @@ export const copy = {
       work: "Portfolio",
       contact: "Contact",
     },
-    heroLead: "I am",
+    heroLead: "Hi, I'm",
     heroAccent: "Bayhaqi",
     heroDescription:
       "Full-Stack Developer dengan peminatan pada pengembangan aplikasi web dan mobile. Saya terbiasa membangun aplikasi menggunakan Laravel, React.js, Flutter, dan MySQL, dengan perhatian pada struktur kode, basis data relasional, dan kemudahan penggunaan.",
@@ -50,7 +50,7 @@ export const copy = {
     aboutLabel: "Tentang Saya",
     aboutTitle: "Tentang",
     aboutTitleAccent: "Saya",
-    aboutHi: "I am",
+    aboutHi: "Get to know",
     aboutLead:
       "Lulusan Teknologi Informasi Universitas Muhammadiyah Yogyakarta dengan peminatan pada pengembangan aplikasi web dan mobile.",
     aboutBody:
@@ -95,7 +95,7 @@ export const copy = {
       work: "Portfolio",
       contact: "Contact",
     },
-    heroLead: "I am",
+    heroLead: "Hi, I'm",
     heroAccent: "Bayhaqi",
     heroDescription:
       "A Full-Stack Developer focused on web and mobile application development. I build applications with Laravel, React.js, Flutter, and MySQL, with attention to code structure, relational data, and usability.",
@@ -103,7 +103,7 @@ export const copy = {
     aboutLabel: "01 — About",
     aboutTitle: "About",
     aboutTitleAccent: "Me",
-    aboutHi: "I am",
+    aboutHi: "Get to know",
     aboutLead:
       "An Information Technology graduate from Universitas Muhammadiyah Yogyakarta with a focus on web and mobile application development.",
     aboutBody:

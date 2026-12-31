@@ -132,7 +132,7 @@ export function ContactSection({ language }: ContactSectionProps) {
             autoAnimate
           >
             <div className="contact-form-heading">
-              <h3>{isId ? "Hubungi" : "Contact"}</h3>
+              <h3>{isId ? "Hubungi Saya" : "Contact Me"}</h3>
               <p>{isId ? "Punya pertanyaan atau ide menarik? Saya terbuka untuk berdiskusi!" : "Have a question or an interesting idea? I’m open to a conversation!"}</p>
             </div>
             <form className="contact-message-form" onSubmit={handleContactSubmit}>

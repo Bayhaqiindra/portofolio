@@ -264,7 +264,6 @@ export function App() {
         <DetailPage
           detail={activeDetail}
           language={language}
-          onToggleLanguage={() => setLanguage(language === "id" ? "en" : "id")}
           onBack={handleDetailBack}
         />
       ) : (
@@ -299,18 +298,6 @@ export function App() {
             collapseReserve={260}
             highlightColor="#a98bff"
             highlightTextColor="#ffffff"
-            accessory={
-              <button
-                className="language-toggle"
-                type="button"
-                onClick={() => setLanguage(language === "id" ? "en" : "id")}
-                aria-label={text.changeLanguageLabel}
-              >
-                <span className={language === "id" ? "active" : ""}>ID</span>
-                <span>/</span>
-                <span className={language === "en" ? "active" : ""}>EN</span>
-              </button>
-            }
             onItemClick={(item, _index, event) => {
               if (item.href?.startsWith("#")) {
                 event.preventDefault();

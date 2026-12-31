@@ -16,7 +16,6 @@ import type { Language } from "../data/portfolioData";
 interface DetailPageProps {
   detail: DetailPageConfig;
   language: Language;
-  onToggleLanguage: () => void;
   onBack: () => void;
 }
 
@@ -39,7 +38,6 @@ function useMediaQuery(query: string) {
 export function DetailPage({
   detail,
   language,
-  onToggleLanguage,
   onBack,
 }: DetailPageProps) {
   const text = detail.copy[language];
@@ -88,18 +86,6 @@ export function DetailPage({
           </span>
         </a>
 
-        <div className="detail-nav-actions">
-          <button
-            className="language-toggle detail-lang"
-            type="button"
-            onClick={onToggleLanguage}
-            aria-label={text.switchLanguage}
-          >
-            <span className={language === "id" ? "active" : ""}>ID</span>
-            <span>/</span>
-            <span className={language === "en" ? "active" : ""}>EN</span>
-          </button>
-        </div>
       </header>
 
       <main className="detail-page-grid">

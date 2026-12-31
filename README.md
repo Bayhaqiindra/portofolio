@@ -32,14 +32,25 @@ npm run preview
 ## Struktur
 
 ```text
-public/                  Aset statis (foto, ikon, CV)
+assets/
+  source/
+    certificates/        Berkas gambar sertifikat sumber
+    logos/               Logo sumber
+    portraits/           Foto sumber
+    projects/            Gambar sumber proyek
+    other/               Aset sumber lainnya
+public/                  Aset statis yang digunakan website
+  certificates/          Sertifikat untuk galeri
+  logos/                 Logo untuk website
+  portfolio/             Gambar proyek yang ditampilkan
 src/
-  App.tsx                Layout, navbar, smooth scroll, modal, footer
+  App.tsx                Komposisi halaman, navigasi, dan state utama
   main.tsx               Entry point React
-  styles.css             Seluruh styling
-  components/            Komponen UI & React Bits (PillNav, ProfileCard, dll.)
-  sections/              Hero, About, Work, Contact
-  data/
-    portfolioData.ts     Profil, teks bilingual, skill, proyek
+  styles.css             Styling global dan section
+  components/            Komponen UI yang dapat digunakan ulang
+  sections/              Bagian halaman dan halaman detail
+  data/                  Konten profil dan konfigurasi halaman detail
   vite-env.d.ts
 ```
+
+`assets/source/` menyimpan berkas sumber dan tidak disajikan sebagai aset website. Aset yang dipakai langsung oleh browser tetap berada di `public/`.
