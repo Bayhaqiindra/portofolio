@@ -1,23 +1,9 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MessageSquare, Send, UserRound } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, MessageSquare, Send, UserRound } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa6";
 import SpecularFrame from "../components/SpecularFrame";
+import SpecularButton from "../components/SpecularButton";
 import { copy, profile, type Language } from "../data/portfolioData";
-
-function LocationPinIcon() {
-  return (
-    <svg className="contact-detail-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="contactPinGradient" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#c4b5fd" />
-          <stop offset="1" stopColor="#7c5cff" />
-        </linearGradient>
-      </defs>
-      <path d="M12 22c4.4-4.1 7-7.9 7-12a7 7 0 1 0-14 0c0 4.1 2.6 7.9 7 12Z" fill="url(#contactPinGradient)" />
-      <circle cx="12" cy="10" r="2.7" fill="#ffffff" />
-    </svg>
-  );
-}
 
 function MailMarkIcon() {
   return (
@@ -70,13 +56,14 @@ export function ContactSection({ language }: ContactSectionProps) {
 
   return (
     <section className="contact section-container" id="contact">
-      <div className="contact-contours" aria-hidden="true" />
-
       <div className="contact-layout">
         <div className="contact-info">
           <h2 className="contact-section-title">
-            {text.contactTitle} {text.contactAccent}
+            <span>Contact </span><em>Me</em>
           </h2>
+          <p className="contact-section-subtitle">
+            Tertarik bekerja sama? Silakan hubungi saya.
+          </p>
 
           <div className="contact-list" aria-label={isId ? "Informasi kontak" : "Contact information"}>
             <div className="contact-item">
@@ -104,7 +91,7 @@ export function ContactSection({ language }: ContactSectionProps) {
             </a>
 
             <div className="contact-item">
-              <span className="contact-item-icon"><LocationPinIcon /></span>
+              <span className="contact-item-icon"><MapPin className="contact-detail-glyph" size={23} strokeWidth={1.8} aria-hidden="true" /></span>
               <div className="contact-item-copy">
                 <span className="contact-item-label">{isId ? "Lokasi" : "Location"}</span>
                 <span className="contact-item-value">{profile.location}</span>
@@ -157,10 +144,30 @@ export function ContactSection({ language }: ContactSectionProps) {
                   <textarea required value={message} onChange={(event) => setMessage(event.target.value)} placeholder={isId ? "Pesan Anda" : "Your Message"} rows={5} />
                 </span>
               </label>
-              <button className="contact-submit" type="submit">
+              <SpecularButton
+                type="submit"
+                size="lg"
+                radius={15}
+                tint="#7c5cff"
+                tintOpacity={0.05}
+                textColor="#ffffff"
+                lineColor="#a98bff"
+                baseColor="#5b21b6"
+                intensity={1.05}
+                idleIntensity={0.4}
+                shineSize={10}
+                shineFade={43}
+                thickness={1.2}
+                glow={1}
+                speed={0.45}
+                proximity={250}
+                followMouse
+                autoAnimate
+                className="contact-submit-specular"
+              >
                 <Send size={17} aria-hidden="true" />
                 {isId ? "Kirim Pesan" : "Send Message"}
-              </button>
+              </SpecularButton>
             </form>
           </SpecularFrame>
         </div>

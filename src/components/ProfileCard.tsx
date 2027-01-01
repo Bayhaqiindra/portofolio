@@ -27,10 +27,10 @@ interface Engine {
 
 const THEMES: Record<Palette, Record<string, string>> = {
   dark: {
-    '--pc-frame': 'rgba(0, 0, 0, 0.66)',
-    '--pc-frame-edge': 'rgba(255, 255, 255, 0.1)',
-    '--pc-frame-highlight': 'rgba(255, 255, 255, 0.08)',
-    '--pc-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
+    '--pc-frame': 'rgba(38, 28, 62, 0.72)',
+    '--pc-frame-edge': 'rgba(196, 181, 253, 0.32)',
+    '--pc-frame-highlight': 'rgba(255, 255, 255, 0.16)',
+    '--pc-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(91, 33, 182, 0.22)',
     '--pc-tile': 'linear-gradient(180deg, #a98bff 0%, #5b21b6 52%, #070709 100%)',
     '--pc-tile-edge': 'rgba(255, 255, 255, 0.08)',
     '--pc-tile-highlight': 'rgba(255, 255, 255, 0.14)',

@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import SpecularButton from "./SpecularButton";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowDown01Icon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
-  ArrowUpRight01Icon,
 } from "@hugeicons/core-free-icons";
 
 export interface Citation {
@@ -117,6 +117,7 @@ export default function SourceStack({
   if (!selected) return null;
 
   const closedWidth = size + step * (limit - 1);
+  const surfaceRadius = open ? radius : Math.min(radius, (size + 20) / 2);
   const validHref = /^(?:https?:\/\/|\/(?!\/)|#|\.\.?\/)/i.test(selected.href.trim())
     ? selected.href
     : undefined;
@@ -158,6 +159,28 @@ export default function SourceStack({
         }}
         transition={transition}
       >
+        <SpecularButton
+          size="lg"
+          radius={surfaceRadius}
+          tint="#7c5cff"
+          tintOpacity={0.05}
+          textColor="#ffffff"
+          lineColor="#a98bff"
+          baseColor="#5b21b6"
+          intensity={1.05}
+          idleIntensity={0.4}
+          shineSize={10}
+          shineFade={43}
+          thickness={1.2}
+          glow={1}
+          followMouse
+          autoAnimate
+          speed={0.45}
+          proximity={250}
+          className="source-stack-specular"
+          tabIndex={-1}
+          aria-hidden="true"
+        >{""}</SpecularButton>
         <div className="source-stack-toolbar">
           <button
             type="button"
@@ -277,7 +300,6 @@ export default function SourceStack({
                   </span>
                   <span className="source-stack-title">
                     {selected.title}
-                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={17} strokeWidth={1.9} aria-hidden="true" />
                   </span>
                   {showExcerpt && selected.excerpt && <span className="source-stack-excerpt">{selected.excerpt}</span>}
                 </motion.span>

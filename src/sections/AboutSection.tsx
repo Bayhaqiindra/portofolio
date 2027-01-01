@@ -1,6 +1,5 @@
 import { SiGithub, SiInstagram, SiTiktok } from "react-icons/si";
 import { AboutPortraitReveal } from "../components/AboutPortraitReveal";
-import { SectionLabel } from "../components/SectionLabel";
 import SourceStack, { type Citation } from "../components/SourceStack";
 import { TechStackOrbit } from "../components/TechStackOrbit";
 import { copy, profile, type Language } from "../data/portfolioData";
@@ -82,7 +81,6 @@ export function AboutSection({ language, onContact }: AboutSectionProps) {
   return (
     <section className="about section-container" id="about">
       <div className="about-header about-reveal">
-        <SectionLabel>{text.aboutLabel}</SectionLabel>
         <h2>
           {text.aboutTitle} <em>{text.aboutTitleAccent}</em>
         </h2>

@@ -228,29 +228,31 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
       ? "#certification"
       : "#projects";
 
-  const folderItems: FolderEntry[] = useMemo(
+  const certificateFolders = useMemo(
     () =>
-      CERTIFICATES.map((cert) => ({
-        title: cert.title,
-        description: cert.description[language],
-        image: cert.file,
-        alt: cert.title,
-        aspect: cert.aspect,
+      [
+        { key: "bnsp", label: "BNSP", certs: [CERTIFICATES[0]] },
+        { key: "toefl", label: "TOEFL", certs: [CERTIFICATES[2]] },
+        { key: "myskill", label: "My Skill", certs: [CERTIFICATES[1], CERTIFICATES[3], CERTIFICATES[4]] },
+      ].map((folder) => ({
+        ...folder,
+        items: folder.certs.map<FolderEntry>((cert) => ({
+          title: cert.title,
+          description: cert.description[language],
+          image: cert.file,
+          alt: cert.title,
+          aspect: cert.aspect,
+        })),
       })),
     [language]
   );
-
-  const handleCertificateClick = (_item: FolderEntry, index: number) => {
-    const cert = CERTIFICATES[index];
-    if (cert) setSelectedCertificate(cert);
-  };
 
   return (
     <>
       <section id="work" className="section">
         <div className="portfolio-header">
           <h2 className="portfolio-heading">
-            {language === "id" ? "Portofolio" : "Portfolio"}
+            <span>My </span><em>Portfolio</em>
           </h2>
 
           <div className="portfolio-tabs-wrap">
@@ -275,7 +277,7 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
         </div>
 
         {activeTab === "projects" && (
-          <div className="portfolio-projects-grid">
+          <div className={`portfolio-projects-grid${projects.length === 2 ? " is-pair" : ""}`}>
             {projects.map((project, idx) => {
               const company = PROJECT_COMPANIES[project.id] ?? "Bayhaqi Studio";
 
@@ -353,19 +355,27 @@ export function WorkSection({ language, onOpenProject }: WorkSectionProps) {
 
         {activeTab === "certification" && (
           <div className="portfolio-cert-stage">
-            <Folder
-              mode="flap"
-              variant="glass"
-              color="#5b21b6"
-              theme="dark"
-              label={language === "id" ? "Sertifikat" : "Certificates"}
-              items={folderItems}
-              layout={compactFolder ? "stack" : "spread"}
-              size={1.25}
-              zoomOnClick={false}
-              modalOpen={Boolean(selectedCertificate)}
-              onItemClick={handleCertificateClick}
-            />
+            <div className="portfolio-cert-folders">
+              {certificateFolders.map((folder) => (
+                <Folder
+                  key={folder.key}
+                  mode="flap"
+                  variant="glass"
+                  color="#2a1844"
+                  theme="dark"
+                  label={folder.label}
+                  items={folder.items}
+                  layout={compactFolder ? "stack" : "spread"}
+                  size={compactFolder ? 1 : 1.05}
+                  zoomOnClick={false}
+                  modalOpen={Boolean(selectedCertificate)}
+                  onItemClick={(_item, index) => {
+                    const cert = folder.certs[index];
+                    if (cert) setSelectedCertificate(cert);
+                  }}
+                />
+              ))}
+            </div>
           </div>
         )}
       </section>

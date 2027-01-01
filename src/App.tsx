@@ -309,7 +309,10 @@ export function App() {
       </header>
 
       <main>
-        <HeroSection language={language} onViewWork={() => scrollToSection("work")} />
+        <HeroSection
+          language={language}
+          onViewWork={() => window.open("/resume.pdf", "_blank", "noopener,noreferrer")}
+        />
 
         <AboutSection
           language={language}

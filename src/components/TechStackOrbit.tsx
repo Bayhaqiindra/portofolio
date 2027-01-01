@@ -117,6 +117,7 @@ interface TechStackOrbitProps {
 }
 
 export function TechStackOrbit({ countLabel }: TechStackOrbitProps) {
+  const orbitRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   useEffect(() => {
@@ -125,6 +126,12 @@ export function TechStackOrbit({ countLabel }: TechStackOrbitProps) {
     let frame = 0;
     let progress = 0;
     let lastTime: number | null = null;
+    let dragStartX: number | null = null;
+    let dragStartProgress = 0;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
+    let fling = 0;
+    let hovered = false;
 
     const apply = (value: number) => {
       for (let index = 0; index < items.length; index += 1) {
@@ -138,12 +145,46 @@ export function TechStackOrbit({ countLabel }: TechStackOrbitProps) {
 
     const tick = (time: number) => {
       if (lastTime !== null) {
-        progress = (progress + Math.min(time - lastTime, 100) / 1000 / ORBIT_DURATION) % 1;
+        if (dragStartX === null) {
+          const dt = Math.min(time - lastTime, 100) / 1000;
+          progress = (progress + dt / ORBIT_DURATION * (hovered ? 0.3 : 1) + fling * dt + 1) % 1;
+          fling *= Math.exp(-dt / 0.7);
+          if (Math.abs(fling) < 0.0004) fling = 0;
+        }
       }
       lastTime = time;
       apply(progress);
       frame = window.requestAnimationFrame(tick);
     };
+
+    const orbit = orbitRef.current;
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.button !== 0 || motionQuery.matches) return;
+      dragStartX = event.clientX;
+      dragStartProgress = progress;
+      lastPointerX = event.clientX;
+      lastPointerTime = performance.now();
+      fling = 0;
+      orbit?.setPointerCapture(event.pointerId);
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (dragStartX === null || !orbit) return;
+      const width = orbit.getBoundingClientRect().width || 1;
+      const delta = event.clientX - dragStartX;
+      progress = (dragStartProgress - delta / width + 1) % 1;
+      const now = performance.now();
+      const elapsed = now - lastPointerTime;
+      if (elapsed > 0) fling = -(event.clientX - lastPointerX) / width / elapsed * 1000;
+      lastPointerX = event.clientX;
+      lastPointerTime = now;
+      apply(progress);
+    };
+    const onPointerUp = () => {
+      dragStartX = null;
+      lastTime = null;
+    };
+    const onPointerEnter = () => { hovered = true; };
+    const onPointerLeave = () => { hovered = false; };
 
     const start = () => {
       window.cancelAnimationFrame(frame);
@@ -155,17 +196,29 @@ export function TechStackOrbit({ countLabel }: TechStackOrbitProps) {
       frame = window.requestAnimationFrame(tick);
     };
 
+    orbit?.addEventListener("pointerdown", onPointerDown);
+    orbit?.addEventListener("pointermove", onPointerMove);
+    orbit?.addEventListener("pointerup", onPointerUp);
+    orbit?.addEventListener("pointercancel", onPointerUp);
+    orbit?.addEventListener("pointerenter", onPointerEnter);
+    orbit?.addEventListener("pointerleave", onPointerLeave);
     start();
     motionQuery.addEventListener("change", start);
     return () => {
       window.cancelAnimationFrame(frame);
       motionQuery.removeEventListener("change", start);
+      orbit?.removeEventListener("pointerdown", onPointerDown);
+      orbit?.removeEventListener("pointermove", onPointerMove);
+      orbit?.removeEventListener("pointerup", onPointerUp);
+      orbit?.removeEventListener("pointercancel", onPointerUp);
+      orbit?.removeEventListener("pointerenter", onPointerEnter);
+      orbit?.removeEventListener("pointerleave", onPointerLeave);
     };
   }, []);
 
   return (
     <div className="tech-stack">
-      <div className="tech-stack-orbit">
+      <div className="tech-stack-orbit" ref={orbitRef}>
         <svg
           className="tech-stack-ring"
           viewBox={`0 0 ${DESIGN_WIDTH} ${DESIGN_HEIGHT}`}
